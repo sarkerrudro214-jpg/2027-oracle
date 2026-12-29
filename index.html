@@ -7,120 +7,232 @@
 <title>THE 2027 ORACLE</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700&display=swap');
+
+:root {
+  --gold: #f5d58a;
+  --gold-light: #ffe9b5;
+  --purple: #100820;
+  --card: rgba(31, 17, 52, .82);
+}
+
 * {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
-  box-sizing: border-box;
 }
 
 body {
-  font-family: Georgia, serif;
-  color: #fff;
   min-height: 100vh;
-  background: radial-gradient(ellipse at top, #39205f, #10091f 65%);
+  color: var(--gold-light);
+  background:
+    radial-gradient(ellipse at 50% 0%, #39204e 0%, transparent 48%),
+    linear-gradient(145deg, #080413, #170b2b 55%, #080413);
+  font-family: 'Noto Serif Bengali', serif;
   overflow-x: hidden;
+  padding: 25px 16px 45px;
 }
 
-.stars {
+/* STAR FIELD */
+#starField {
   position: fixed;
   inset: 0;
+  overflow: hidden;
   pointer-events: none;
-  background-image:
-    radial-gradient(2px 2px at 10% 20%, white 99%, transparent),
-    radial-gradient(2px 2px at 25% 70%, #ffe9a6 99%, transparent),
-    radial-gradient(2px 2px at 40% 15%, white 99%, transparent),
-    radial-gradient(2px 2px at 60% 80%, white 99%, transparent),
-    radial-gradient(2px 2px at 75% 25%, #ffe9a6 99%, transparent),
-    radial-gradient(2px 2px at 90% 60%, white 99%, transparent),
-    radial-gradient(2px 2px at 50% 45%, white 99%, transparent);
-  animation: twinkle 2s infinite alternate;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 0 6px rgba(255,255,255,.8);
+  animation: twinkle var(--duration) ease-in-out infinite alternate;
+  animation-delay: var(--delay);
+}
+
+.star.gold {
+  background: #ffe2a0;
+  box-shadow: 0 0 8px #f5d58a;
 }
 
 @keyframes twinkle {
-  from { opacity: .4; }
-  to { opacity: 1; }
+  from { opacity: .15; transform: scale(.65); }
+  to { opacity: 1; transform: scale(1.35); }
 }
 
+/* SHOOTING STAR */
+.shooting-star {
+  position: absolute;
+  width: 130px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #fff, transparent);
+  filter: drop-shadow(0 0 5px #fff);
+  transform: rotate(-35deg);
+  animation: shoot 1.5s linear forwards;
+}
+
+@keyframes shoot {
+  0% { opacity: 0; transform: translate(0,0) rotate(-35deg); }
+  10% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-350px,220px) rotate(-35deg); }
+}
+
+/* MAIN CONTENT */
 .container {
-  width: min(92%, 600px);
-  margin: auto;
-  padding: 35px 0 60px;
-  text-align: center;
   position: relative;
   z-index: 2;
+  width: 100%;
+  max-width: 650px;
+  margin: auto;
+  text-align: center;
 }
 
+/* MOON */
 .moon-scene {
-  height: 190px;
+  height: 220px;
   display: flex;
   align-items: center;
   justify-content: center;
   position: relative;
+  margin-bottom: 5px;
 }
 
-.full-moon {
-  width: 115px;
-  height: 115px;
+.moon-halo {
+  position: absolute;
+  width: 240px;
+  height: 240px;
   border-radius: 50%;
-  background: radial-gradient(circle at 35% 30%,
-    #fff, #fff3c4 55%, #e9c66b);
-  box-shadow: 0 0 30px #ffe9a6, 0 0 70px #e9c66b88;
-  animation: moonGlow 3s infinite alternate;
+  background: radial-gradient(
+    circle,
+    rgba(255,226,166,.25) 0%,
+    rgba(255,207,130,.12) 42%,
+    transparent 72%
+  );
+  filter: blur(15px);
+  animation: haloPulse 5s ease-in-out infinite alternate;
 }
 
-@keyframes moonGlow {
-  to { transform: scale(1.06); filter: brightness(1.15); }
+.moon {
+  width: 155px;
+  height: 155px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 28% 22%, rgba(255,255,255,.9), transparent 22%),
+    radial-gradient(circle at 35% 38%, #bcb39e 0 5%, transparent 6%),
+    radial-gradient(circle at 67% 28%, #a9a18e 0 8%, transparent 9%),
+    radial-gradient(circle at 72% 65%, #b2a994 0 6%, transparent 7%),
+    radial-gradient(circle at 40% 72%, #a79d88 0 9%, transparent 10%),
+    radial-gradient(circle at 20% 65%, #c0b8a5 0 5%, transparent 6%),
+    radial-gradient(circle at 55% 52%, #e8dfca, #d2c8b2 58%, #8c8372 100%);
+  box-shadow:
+    0 0 22px rgba(255,226,170,.65),
+    0 0 55px rgba(255,205,130,.35),
+    0 0 100px rgba(255,205,130,.12),
+    inset -18px -12px 30px rgba(40,30,20,.38),
+    inset 8px 8px 20px rgba(255,255,255,.35);
+  animation: moonFloat 7s ease-in-out infinite;
 }
 
-h1 {
-  font-size: clamp(30px, 7vw, 48px);
-  letter-spacing: 4px;
-  color: #f5d98c;
-  margin-bottom: 12px;
+.moon::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 25% 32%, rgba(90,82,70,.28) 0 4%, transparent 5%),
+    radial-gradient(ellipse at 65% 20%, rgba(90,82,70,.24) 0 7%, transparent 8%),
+    radial-gradient(ellipse at 75% 55%, rgba(90,82,70,.25) 0 5%, transparent 6%),
+    radial-gradient(ellipse at 38% 76%, rgba(90,82,70,.22) 0 8%, transparent 9%),
+    radial-gradient(ellipse at 50% 48%, rgba(255,255,255,.16), transparent 50%);
+  opacity: .9;
+}
+
+.moon::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(
+    115deg,
+    rgba(255,255,255,.3),
+    transparent 42%,
+    rgba(20,15,10,.35)
+  );
+}
+
+@keyframes moonFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
+}
+
+@keyframes haloPulse {
+  from { transform: scale(.92); opacity: .6; }
+  to { transform: scale(1.12); opacity: 1; }
+}
+
+/* HEADER */
+.brand {
+  font-family: 'Cinzel', serif;
+  font-size: clamp(25px, 6vw, 39px);
+  font-weight: 600;
+  letter-spacing: 3px;
+  color: var(--gold);
+  text-shadow: 0 0 20px rgba(245,213,138,.35);
+  margin-bottom: 8px;
 }
 
 .subtitle {
-  color: #d8c6f4;
-  font-size: 15px;
-  letter-spacing: 2px;
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: #c5a96d;
   margin-bottom: 30px;
 }
 
+/* CARD */
 .card {
-  background: rgba(255,255,255,.07);
-  border: 1px solid rgba(245,217,140,.35);
-  border-radius: 22px;
+  background: var(--card);
+  border: 1px solid rgba(245,213,138,.35);
+  border-radius: 20px;
   padding: 28px 22px;
+  box-shadow: 0 15px 50px rgba(0,0,0,.35);
   backdrop-filter: blur(12px);
-  box-shadow: 0 15px 50px #0005;
-}
-
-.progress {
-  height: 5px;
-  background: #ffffff22;
-  border-radius: 10px;
-  margin-bottom: 25px;
-  overflow: hidden;
-}
-
-.progress-bar {
-  height: 100%;
-  width: 0%;
-  background: #f5d98c;
-  transition: width .3s;
+  text-align: left;
 }
 
 .question-number {
-  color: #f5d98c;
-  font-size: 13px;
+  font-family: 'Cinzel', serif;
+  font-size: 12px;
+  color: #d5b777;
   letter-spacing: 2px;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
+}
+
+.progress-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255,255,255,.12);
+  border-radius: 20px;
+  margin-bottom: 27px;
+  overflow: hidden;
+}
+
+.progress {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #a87b35, #ffe5a1);
+  transition: width .4s ease;
 }
 
 .question {
-  font-size: 22px;
-  line-height: 1.6;
-  margin-bottom: 25px;
+  font-size: 20px;
+  line-height: 1.8;
+  color: #fff1cf;
+  margin-bottom: 24px;
+  font-weight: 600;
 }
 
 .options {
@@ -129,11 +241,13 @@ h1 {
 }
 
 .option {
-  background: #ffffff0d;
-  color: white;
-  border: 1px solid #ffffff30;
-  border-radius: 13px;
-  padding: 15px;
+  width: 100%;
+  padding: 15px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(245,213,138,.24);
+  background: rgba(255,255,255,.045);
+  color: #eadbbd;
+  font-family: inherit;
   font-size: 15px;
   text-align: left;
   cursor: pointer;
@@ -141,294 +255,484 @@ h1 {
 }
 
 .option:hover {
-  background: #f5d98c22;
-  border-color: #f5d98c;
+  background: rgba(245,213,138,.12);
+  border-color: var(--gold);
   transform: translateY(-2px);
 }
 
 .option.selected {
-  background: #f5d98c25;
-  border-color: #f5d98c;
-}
-
-button {
-  font-family: inherit;
+  background: rgba(245,213,138,.18);
+  border-color: var(--gold);
+  color: #fff0c4;
+  box-shadow: 0 0 14px rgba(245,213,138,.12);
 }
 
 .main-btn {
-  margin-top: 24px;
-  padding: 13px 30px;
+  width: 100%;
+  margin-top: 25px;
+  padding: 15px;
   border: none;
-  border-radius: 30px;
-  background: linear-gradient(135deg, #f5d98c, #c69b46);
-  color: #24152e;
-  font-weight: bold;
-  font-size: 15px;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #b88a42, #f5d58a, #c69a50);
+  color: #211329;
+  font-family: 'Cinzel', serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
   cursor: pointer;
+  transition: .25s;
+}
+
+.main-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 22px rgba(245,213,138,.25);
 }
 
 .main-btn:disabled {
   opacity: .4;
   cursor: not-allowed;
+  transform: none;
+}
+
+.secondary-btn {
+  background: transparent;
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  margin-top: 12px;
+}
+
+/* RESULT */
+#result {
+  display: none;
+  text-align: center;
+}
+
+.result-label {
+  color: #d6b977;
+  font-family: 'Cinzel', serif;
+  letter-spacing: 3px;
+  font-size: 12px;
+  margin-bottom: 18px;
 }
 
 .result-title {
-  color: #f5d98c;
+  font-family: 'Cinzel', serif;
+  color: var(--gold);
   font-size: 28px;
   margin-bottom: 18px;
 }
 
-.result-text {
-  color: #e6dcf4;
+.result-message {
+  color: #f1e4c9;
+  font-size: 16px;
+  line-height: 2;
+}
+
+.disclaimer {
+  color: #b9a98d;
+  font-size: 11px;
   line-height: 1.8;
+  margin-top: 22px;
+}
+
+footer {
+  margin-top: 30px;
+  font-family: 'Cinzel', serif;
+  color: #b89c63;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
 
 .hidden {
-  display: none;
+  display: none !important;
 }
 
-.footer {
-  color: #a99abb;
-  font-size: 12px;
-  margin-top: 30px;
-  letter-spacing: 1px;
+@media(max-width:480px) {
+  body { padding: 12px 12px 35px; }
+  .moon-scene { height: 190px; }
+  .moon { width: 135px; height: 135px; }
+  .moon-halo { width: 205px; height: 205px; }
+  .card { padding: 23px 17px; }
+  .question { font-size: 18px; }
 }
-
 </style>
 </head>
 
 <body>
 
-<div class="stars"></div>
+<div id="starField"></div>
 
 <main class="container">
 
   <div class="moon-scene">
-    <div class="full-moon"></div>
+    <div class="moon-halo"></div>
+    <div class="moon"></div>
   </div>
 
-  <h1>THE 2027 ORACLE</h1>
+  <h1 class="brand">THE 2027 ORACLE</h1>
   <p class="subtitle">A NEW YEAR • A NEW CHAPTER</p>
 
-  <section class="card" id="quiz">
+  <section class="card" id="quizCard">
 
-    <div class="progress">
-      <div class="progress-bar" id="progress"></div>
+    <div class="question-number" id="questionNumber">
+      QUESTION 01 / 06
     </div>
 
-    <div class="question-number" id="number">QUESTION 01 / 06</div>
+    <div class="progress-track">
+      <div class="progress" id="progress"></div>
+    </div>
+
     <h2 class="question" id="question"></h2>
 
     <div class="options" id="options"></div>
 
-    <button class="main-btn" id="next" disabled onclick="nextQuestion()">
-      Continue →
+    <button class="main-btn" id="nextButton" disabled onclick="nextQuestion()">
+      CONTINUE
     </button>
 
   </section>
 
-  <section class="card hidden" id="result">
-    <div class="result-title">YOUR 2027 MESSAGE ✨</div>
-    <h2 id="resultHeading" style="margin-bottom:18px"></h2>
-    <p class="result-text" id="resultText"></p>
+  <section class="card" id="result">
 
-    <button class="main-btn" onclick="shareResult()">Share Result ↗</button>
-    <button class="main-btn" onclick="restart()">Try Again ↻</button>
+    <div class="result-label">YOUR 2027 MESSAGE</div>
+
+    <h2 class="result-title" id="resultTitle"></h2>
+
+    <p class="result-message" id="resultMessage"></p>
+
+    <p class="disclaimer">
+      This is a fun message inspired by your answers,
+      not a prediction of the future.
+    </p>
+
+    <button class="main-btn" onclick="shareResult()">
+      SHARE RESULT
+    </button>
+
+    <button class="main-btn secondary-btn" onclick="restartQuiz()">
+      TRY AGAIN
+    </button>
+
   </section>
 
-  <p class="footer">MAY YOUR 2027 BE BEAUTIFUL ✦</p>
+  <footer>
+    MAY YOUR 2027 BE BEAUTIFUL ✦
+  </footer>
 
 </main>
 
 <script>
-const questions = [
-{
-  q: "২০২৭ সালকে একটি শব্দে প্রকাশ করতে হলে কোনটি বেছে নেবে?",
-  options: [
-    ["Growth — নিজেকে নতুনভাবে গড়ে তোলা", "Growth"],
-    ["Happiness — আনন্দে ভরে ওঠা", "Happiness"],
-    ["Success — স্বপ্নের সাফল্য অর্জন", "Success"],
-    ["Peace — মানসিক শান্তি খুঁজে পাওয়া", "Peace"]
-  ]
-},
-{
-  q: "তোমার কাছে সত্যিকারের ভালোবাসার সবচেয়ে সুন্দর পরিচয় কোনটি?",
-  options: [
-    ["বিশ্বাস — একে অপরের প্রতি আস্থা রাখা", "Love"],
-    ["সম্মান — মতামত ও অনুভূতির মূল্য দেওয়া", "Love"],
-    ["সহযোগিতা — কঠিন সময়ে পাশে থাকা", "Love"],
-    ["যত্ন — ছোট ছোট বিষয়েও খেয়াল রাখা", "Love"]
-  ]
-},
-{
-  q: "২০২৭ সালে ভালোবাসার ক্ষেত্রে তুমি কেমন একটি সুন্দর অধ্যায় প্রত্যাশা করো?",
-  options: [
-    ["একটি আন্তরিক ও বিশ্বাসের সম্পর্ক", "Love"],
-    ["নিজেকে আরও ভালোভাবে বোঝার সুযোগ", "Growth"],
-    ["পারস্পরিক সম্মান ও সুন্দর বন্ধুত্ব", "Love"],
-    ["নিজের স্বপ্নের প্রতি আরও মনোযোগ", "Career"]
-  ]
-},
-{
-  q: "২০২৭ সালের শেষে নিজের কোন অর্জনটি দেখতে সবচেয়ে বেশি চাও?",
-  options: [
-    ["পড়াশোনা ও শিক্ষায় অসাধারণ উন্নতি", "Career"],
-    ["নিজের পছন্দের পেশায় এগিয়ে যাওয়া", "Career"],
-    ["আর্থিকভাবে স্বাবলম্বী হওয়ার পথে এগোনো", "Success"],
-    ["নতুন দক্ষতা অর্জন করে নিজেকে গড়া", "Growth"]
-  ]
-},
-{
-  q: "ভবিষ্যৎ গড়ার পথে তোমার সবচেয়ে বড় অনুপ্রেরণা কোনটি?",
-  options: [
-    ["নিজের স্বপ্ন ও লক্ষ্য", "Career"],
-    ["পরিবারের মুখে হাসি ফোটানো", "Family"],
-    ["নিজের সামর্থ্য প্রমাণ করা", "Success"],
-    ["নতুন কিছু শেখা ও আবিষ্কার করা", "Growth"]
-  ]
-},
-{
-  q: "২০২৭ সালে পরিবারের জন্য তোমার সবচেয়ে বড় প্রত্যাশা কী?",
-  options: [
-    ["সবার সুস্বাস্থ্য ও সুন্দর জীবন", "Family"],
-    ["পরিবারের সবার মধ্যে ভালোবাসা ও ঐক্য", "Family"],
-    ["সবার স্বপ্ন পূরণের সুযোগ", "Family"],
-    ["একসঙ্গে আরও আনন্দময় সময় কাটানো", "Family"]
-  ]
+
+/* GENERATE MANY STARS */
+const starField = document.getElementById("starField");
+
+for (let i = 0; i < 190; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+
+  if (Math.random() > .72) {
+    star.classList.add("gold");
+  }
+
+  const size = Math.random() * 2.3 + .6;
+
+  star.style.width = size + "px";
+  star.style.height = size + "px";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.setProperty("--duration", (2 + Math.random() * 5) + "s");
+  star.style.setProperty("--delay", (Math.random() * 5) + "s");
+
+  starField.appendChild(star);
 }
+
+/* OCCASIONAL SHOOTING STARS */
+function createShootingStar() {
+  const shooting = document.createElement("div");
+  shooting.className = "shooting-star";
+  shooting.style.left = (25 + Math.random() * 75) + "%";
+  shooting.style.top = (Math.random() * 45) + "%";
+
+  starField.appendChild(shooting);
+
+  setTimeout(() => shooting.remove(), 1600);
+}
+
+setInterval(createShootingStar, 5500);
+
+
+/* QUIZ QUESTIONS */
+const questions = [
+
+  {
+    question: "২০২৭ সালে আপনার পরিবারের জন্য সবচেয়ে বড় প্রত্যাশা কী?",
+    options: [
+      { text: "সবার সুস্বাস্থ্য ও সুন্দর জীবন", category: "Family" },
+      { text: "পরিবারে ভালোবাসা ও ঐক্য", category: "Family" },
+      { text: "পরিবারের সবার স্বপ্নপূরণ", category: "Family" },
+      { text: "একসঙ্গে আনন্দময় সময় কাটানো", category: "Family" }
+    ]
+  },
+
+  {
+    question: "২০২৭ সালকে একটি শব্দে প্রকাশ করতে হলে কোনটি বেছে নেবেন?",
+    options: [
+      { text: "Growth — নিজেকে আরও উন্নত করা", category: "Growth" },
+      { text: "Happiness — আনন্দময় জীবন", category: "Happiness" },
+      { text: "Success — কাঙ্ক্ষিত সাফল্য", category: "Success" },
+      { text: "Peace — মানসিক প্রশান্তি", category: "Peace" }
+    ]
+  },
+
+  {
+    question: "আপনার কাছে সত্যিকারের ভালোবাসার সবচেয়ে সুন্দর পরিচয় কোনটি?",
+    options: [
+      { text: "বিশ্বাস — একে অপরের প্রতি আস্থা", category: "Love" },
+      { text: "সম্মান — একে অপরকে মূল্য দেওয়া", category: "Love" },
+      { text: "সহযোগিতা — কঠিন সময়ে পাশে থাকা", category: "Love" },
+      { text: "যত্ন — ছোট ছোট বিষয়ে খেয়াল রাখা", category: "Love" }
+    ]
+  },
+
+  {
+    question: "২০২৭ সালে ভালোবাসার ক্ষেত্রে আপনি কেমন একটি সুন্দর অধ্যায় প্রত্যাশা করেন?",
+    options: [
+      { text: "আন্তরিকতা ও বিশ্বাসে গড়া একটি সম্পর্ক", category: "Love" },
+      { text: "নিজেকে আরও ভালোভাবে বোঝা ও ভালোবাসা", category: "Growth" },
+      { text: "সম্মান ও বন্ধুত্বপূর্ণ একটি সম্পর্ক", category: "Love" },
+      { text: "নিজের স্বপ্ন ও ভবিষ্যৎ গড়ায় মনোযোগ", category: "Career" }
+    ]
+  },
+
+  {
+    question: "২০২৭ সালের শেষে নিজের কোন অর্জনটি দেখতে সবচেয়ে বেশি চান?",
+    options: [
+      { text: "শিক্ষাক্ষেত্রে উল্লেখযোগ্য উন্নতি", category: "Career" },
+      { text: "পছন্দের পেশায় নিজের জায়গা তৈরি", category: "Career" },
+      { text: "আর্থিকভাবে স্বাবলম্বী হওয়ার পথে এগিয়ে যাওয়া", category: "Success" },
+      { text: "নতুন কোনো গুরুত্বপূর্ণ দক্ষতা অর্জন", category: "Growth" }
+    ]
+  },
+
+  {
+    question: "ভবিষ্যৎ গড়ার পথে আপনার সবচেয়ে বড় অনুপ্রেরণা কোনটি?",
+    options: [
+      { text: "নিজের স্বপ্নগুলো পূরণ করা", category: "Career" },
+      { text: "পরিবারের মুখে হাসি ফোটানো", category: "Family" },
+      { text: "নিজের সামর্থ্য ও যোগ্যতার প্রমাণ দেওয়া", category: "Success" },
+      { text: "নতুন কিছু শেখা ও আবিষ্কার করা", category: "Growth" }
+    ]
+  }
+
 ];
 
-let current = 0;
+
+/* RESULT MESSAGES */
+const messages = {
+
+  Family: {
+    title: "A YEAR OF TOGETHERNESS",
+    message: "২০২৭ সাল আপনার জীবনে পরিবার, ভালোবাসা ও সুন্দর মুহূর্তের গুরুত্ব আরও বাড়িয়ে তুলুক। প্রিয় মানুষদের সঙ্গে প্রতিটি দিন হয়ে উঠুক আনন্দময়।"
+  },
+
+  Growth: {
+    title: "A YEAR OF GROWTH",
+    message: "২০২৭ হোক নিজেকে নতুনভাবে আবিষ্কারের বছর। প্রতিটি অভিজ্ঞতা থেকে শিখুন, নিজের সম্ভাবনাকে এগিয়ে নিন এবং প্রতিদিন একটু একটু করে উন্নত হোন।"
+  },
+
+  Happiness: {
+    title: "A YEAR OF HAPPINESS",
+    message: "আপনার নতুন বছর ভরে উঠুক ছোট ছোট আনন্দ, সুন্দর স্মৃতি এবং ইতিবাচক মুহূর্তে। প্রতিটি দিনের মাঝে খুঁজে পান আনন্দের নতুন কারণ।"
+  },
+
+  Success: {
+    title: "A YEAR OF SUCCESS",
+    message: "আপনার লক্ষ্যগুলোকে সামনে রেখে আত্মবিশ্বাসের সঙ্গে এগিয়ে যান। ২০২৭ হোক পরিশ্রম, ধৈর্য এবং নিজের যোগ্যতাকে কাজে লাগানোর একটি সুন্দর অধ্যায়।"
+  },
+
+  Peace: {
+    title: "A YEAR OF PEACE",
+    message: "নতুন বছর আপনার জীবনে নিয়ে আসুক মানসিক প্রশান্তি, ভারসাম্য ও সুন্দর সময়। নিজের যত্ন নিন এবং জীবনের প্রতিটি অধ্যায় উপভোগ করুন।"
+  },
+
+  Love: {
+    title: "A YEAR OF LOVE",
+    message: "২০২৭ হোক বিশ্বাস, সম্মান, আন্তরিকতা ও যত্নের একটি সুন্দর বছর। আপনার জীবনের সম্পর্কগুলো আরও অর্থবহ ও আনন্দময় হয়ে উঠুক।"
+  },
+
+  Career: {
+    title: "A YEAR OF AMBITION",
+    message: "আপনার স্বপ্নের পথে আত্মবিশ্বাসের সঙ্গে এগিয়ে যান। নতুন দক্ষতা অর্জন করুন, জ্ঞান বাড়ান এবং নিজের ভবিষ্যৎ গড়ার জন্য ইতিবাচক পদক্ষেপ নিন।"
+  }
+
+};
+
+
+/* QUIZ LOGIC */
+let currentQuestion = 0;
 let answers = [];
 
+const questionElement = document.getElementById("question");
+const optionsElement = document.getElementById("options");
+const numberElement = document.getElementById("questionNumber");
+const progressElement = document.getElementById("progress");
+const nextButton = document.getElementById("nextButton");
+
 function showQuestion() {
-  const q = questions[current];
 
-  document.getElementById("number").textContent =
-    `QUESTION 0${current + 1} / 06`;
+  const current = questions[currentQuestion];
 
-  document.getElementById("question").textContent = q.q;
-  document.getElementById("progress").style.width =
-    `${(current / questions.length) * 100}%`;
+  numberElement.textContent =
+    `QUESTION ${String(currentQuestion + 1).padStart(2, "0")} / 06`;
 
-  const options = document.getElementById("options");
-  options.innerHTML = "";
+  progressElement.style.width =
+    ((currentQuestion) / questions.length * 100) + "%";
 
-  document.getElementById("next").disabled = true;
+  questionElement.textContent = current.question;
 
-  q.options.forEach(([label, value]) => {
-    const btn = document.createElement("button");
-    btn.className = "option";
-    btn.textContent = label;
+  optionsElement.innerHTML = "";
 
-    btn.onclick = () => {
-      document.querySelectorAll(".option").forEach(b =>
-        b.classList.remove("selected")
-      );
+  current.options.forEach((option, index) => {
 
-      btn.classList.add("selected");
-      answers[current] = value;
-      document.getElementById("next").disabled = false;
-    };
+    const button = document.createElement("button");
+    button.className = "option";
+    button.textContent = option.text;
 
-    options.appendChild(btn);
+    button.onclick = () => selectOption(index);
+
+    optionsElement.appendChild(button);
+
   });
 
-  document.getElementById("next").textContent =
-    current === questions.length - 1 ? "Reveal My 2027 ✨" : "Continue →";
+  nextButton.disabled = true;
+
+  nextButton.textContent =
+    currentQuestion === questions.length - 1
+      ? "REVEAL MY 2027"
+      : "CONTINUE";
+
+}
+
+function selectOption(index) {
+
+  answers[currentQuestion] = questions[currentQuestion].options[index].category;
+
+  const buttons = optionsElement.querySelectorAll(".option");
+
+  buttons.forEach((button, i) => {
+    button.classList.toggle("selected", i === index);
+  });
+
+  nextButton.disabled = false;
+
 }
 
 function nextQuestion() {
-  if (!answers[current]) return;
 
-  current++;
+  if (!answers[currentQuestion]) return;
 
-  if (current < questions.length) {
+  if (currentQuestion < questions.length - 1) {
+
+    currentQuestion++;
     showQuestion();
+
   } else {
+
     showResult();
+
   }
+
 }
 
+
+/* SHOW RESULT */
 function showResult() {
-  document.getElementById("quiz").classList.add("hidden");
-  document.getElementById("result").classList.remove("hidden");
 
   const counts = {};
 
-  answers.forEach(a => {
-    counts[a] = (counts[a] || 0) + 1;
+  answers.forEach(category => {
+    counts[category] = (counts[category] || 0) + 1;
   });
 
   const highest = Math.max(...Object.values(counts));
+
   const winners = Object.keys(counts).filter(
-    k => counts[k] === highest
+    category => counts[category] === highest
   );
 
-  const category = winners[Math.floor(Math.random() * winners.length)];
+  const winner = winners[Math.floor(Math.random() * winners.length)];
 
-  const messages = {
-    Growth: [
-      "২০২৭ হতে পারে নিজেকে নতুনভাবে আবিষ্কারের একটি বছর। শেখো, এগিয়ে চলো এবং প্রতিদিন নিজের উন্নতির জন্য কাজ করো।"
-    ],
-    Happiness: [
-      "জীবনের ছোট ছোট আনন্দকে মূল্য দাও। সুন্দর মুহূর্ত তৈরি করো এবং নিজের চারপাশে ইতিবাচকতা ছড়িয়ে দাও।"
-    ],
-    Success: [
-      "স্বপ্নকে লক্ষ্য বানাও, লক্ষ্যকে পরিকল্পনায় পরিণত করো। ধৈর্য ও পরিশ্রম তোমাকে সামনে এগিয়ে নেবে।"
-    ],
-    Peace: [
-      "নিজের মানসিক শান্তি, সুন্দর চিন্তা এবং ভারসাম্যপূর্ণ জীবনকে গুরুত্ব দাও।"
-    ],
-    Love: [
-      "বিশ্বাস, সম্মান ও যত্ন দিয়ে সুন্দর সম্পর্ক গড়ে ওঠে। আন্তরিকতাকে জীবনের গুরুত্বপূর্ণ অংশ করে রাখো।"
-    ],
-    Career: [
-      "নিজের দক্ষতা বাড়াও, নতুন কিছু শেখো এবং ভবিষ্যতের জন্য ধারাবাহিকভাবে প্রস্তুতি নাও।"
-    ],
-    Family: [
-      "পরিবারের সঙ্গে সুন্দর সময় কাটাও। ভালোবাসা, সম্মান ও একে অপরের পাশে থাকাই হোক বছরের বিশেষ অর্জন।"
-    ]
-  };
+  document.getElementById("quizCard").style.display = "none";
 
-  document.getElementById("resultHeading").textContent =
-    category.toUpperCase();
+  const resultBox = document.getElementById("result");
+  resultBox.style.display = "block";
 
-  document.getElementById("resultText").textContent =
-    messages[category][0] +
-    " মনে রেখো, এটি তোমার উত্তরের ভিত্তিতে তৈরি একটি মজার বার্তা—ভবিষ্যতের নিশ্চয়তা নয়।";
+  document.getElementById("resultTitle").textContent =
+    messages[winner].title;
+
+  document.getElementById("resultMessage").textContent =
+    messages[winner].message;
+
+  progressElement.style.width = "100%";
+
 }
 
-function shareResult() {
-  const text =
-    "✨ THE 2027 ORACLE ✨\n" +
-    "My 2027 message is ready!\n" +
-    "Discover your own message!";
+
+/* SHARE RESULT */
+async function shareResult() {
+
+  const title = document.getElementById("resultTitle").textContent;
+  const message = document.getElementById("resultMessage").textContent;
+
+  const shareText =
+    "THE 2027 ORACLE ✨\n\n" +
+    title + "\n\n" +
+    message +
+    "\n\nDiscover your 2027 message!";
 
   if (navigator.share) {
-    navigator.share({
-      title: "THE 2027 ORACLE",
-      text: text,
-      url: window.location.href
-    }).catch(() => {});
+
+    try {
+      await navigator.share({
+        title: "THE 2027 ORACLE",
+        text: shareText,
+        url: window.location.href
+      });
+    } catch (error) {
+      if (error.name !== "AbortError") {
+        alert("Sharing was not available. Please try again.");
+      }
+    }
+
   } else {
-    navigator.clipboard.writeText(
-      text + "\n" + window.location.href
-    ).then(() => alert("Share text copied!"));
+
+    try {
+      await navigator.clipboard.writeText(shareText);
+      alert("Your result has been copied!");
+    } catch (error) {
+      alert(shareText);
+    }
+
   }
+
 }
 
-function restart() {
-  current = 0;
+
+/* RESTART */
+function restartQuiz() {
+
+  currentQuestion = 0;
   answers = [];
 
-  document.getElementById("result").classList.add("hidden");
-  document.getElementById("quiz").classList.remove("hidden");
+  document.getElementById("result").style.display = "none";
+  document.getElementById("quizCard").style.display = "block";
 
   showQuestion();
+
 }
 
 showQuestion();
+
 </script>
 
 </body>
