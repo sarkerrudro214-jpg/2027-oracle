@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2027 Oracle</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Cinzel:wght@500;600;700&display=swap');
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  font-family:'Hind Siliguri',sans-serif;
+  color:white;
+  background:
+    radial-gradient(circle at 20% 20%,#43216d 0%,transparent 35%),
+    radial-gradient(circle at 80% 80%,#251b58 0%,transparent 40%),
+    #090718;
+  overflow-x:hidden;
+}
+
+.stars{
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+    radial-gradient(2px 2px at 70% 20%,#e8caff,transparent),
+    radial-gradient(2px 2px at 40% 80%,#fff,transparent),
+    radial-gradient(2px 2px at 90% 60%,#e8caff,transparent);
+  background-size:250px 250px;
+  opacity:.5;
+  animation:twinkle 5s infinite alternate;
+}
+
+@keyframes twinkle{
+  from{opacity:.25}
+  to{opacity:.8}
+}
+
+.container{
+  width:min(600px,92%);
+  margin:45px auto;
+  position:relative;
+  z-index:2;
+}
+
+.card{
+  background:rgba(255,255,255,.075);
+  border:1px solid rgba(226,190,255,.22);
+  backdrop-filter:blur(18px);
+  border-radius:25px;
+  padding:30px 23px;
+  box-shadow:0 15px 60px #0007;
+  text-align:center;
+}
+
+.logo{
+  font-size:40px;
+  margin-bottom:12px;
+}
+
+h1{
+  font-family:'Cinzel',serif;
+  font-size:clamp(25px,6vw,38px);
+  color:#f5d68a;
+  letter-spacing:2px;
+}
+
+.subtitle{
+  color:#d5c5eb;
+  margin:13px 0 25px;
+  line-height:1.7;
+}
+
+.small{
+  color:#bba9d4;
+  font-size:13px;
+  margin-top:18px;
+}
+
+button{
+  border:none;
+  cursor:pointer;
+  font-family:inherit;
+}
+
+.start-btn,.next-btn{
+  background:linear-gradient(135deg,#f6d88e,#bd8b3c);
+  color:#25152c;
+  padding:13px 30px;
+  border-radius:30px;
+  font-size:17px;
+  font-weight:700;
+  margin-top:20px;
+  transition:.3s;
+}
+
+.start-btn:hover,.next-btn:hover{
+  transform:translateY(-3px);
+  box-shadow:0 5px 25px #e8c47c66;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  color:#e8d8ff;
+  font-size:14px;
+  margin-bottom:10px;
+}
+
+.progress{
+  height:7px;
+  background:#ffffff20;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:27px;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#bd8b3c,#ffe6a7);
+  transition:.4s;
+}
+
+.question{
+  font-size:22px;
+  font-weight:600;
+  line-height:1.6;
+  margin:10px 0 22px;
+}
+
+.options{
+  display:grid;
+  gap:12px;
+}
+
+.option{
+  padding:14px;
+  border:1px solid #ffffff30;
+  background:#ffffff0b;
+  color:white;
+  border-radius:13px;
+  font-size:16px;
+  text-align:left;
+  transition:.25s;
+}
+
+.option:hover{
+  background:#ffffff18;
+  border-color:#e9c77c;
+}
+
+.option.selected{
+  background:#d6a94b25;
+  border-color:#f4d58c;
+  color:#ffe7aa;
+}
+
+.next-btn:disabled{
+  opacity:.35;
+  cursor:not-allowed;
+  transform:none;
+}
+
+.result-icon{
+  font-size:65px;
+  margin:10px;
+}
+
+.result-title{
+  color:#f6d88e;
+  font-family:'Cinzel',serif;
+  font-size:27px;
+  margin:15px 0;
+}
+
+.result-text{
+  line-height:1.9;
+  color:#e8def5;
+  margin:15px 0;
+  font-size:16px;
+}
+
+.hidden{display:none}
+
+.restart{
+  background:transparent;
+  color:#f5d68a;
+  border:1px solid #f5d68a;
+  padding:11px 25px;
+  border-radius:25px;
+  margin-top:15px;
+}
+
+footer{
+  text-align:center;
+  color:#a99abb;
+  font-size:12px;
+  margin:20px 0;
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<div class="container">
+
+<section class="card" id="welcome">
+  <div class="logo">🌙✨</div>
+  <h1>THE 2027 ORACLE</h1>
+  <p class="subtitle">
+    A new year. A new chapter. A thousand possibilities.<br>
+    Discover the beautiful possibilities waiting ahead.
+  </p>
+  <div style="font-size:35px;margin:20px">🔮</div>
+  <button class="start-btn" onclick="startQuiz()">
+    Begin Your Journey ✨
+  </button>
+  <p class="small">20 Questions • One Beautiful Journey</p>
+</section>
+
+<section class="card hidden" id="quiz">
+  <div class="progress-info">
+    <span id="number">Question 1 of 20</span>
+    <span id="percent">5%</span>
+  </div>
+
+  <div class="progress">
+    <div class="progress-fill" id="bar"></div>
+  </div>
+
+  <div class="question" id="question"></div>
+  <div class="options" id="options"></div>
+
+  <button class="next-btn" id="next" disabled onclick="nextQuestion()">
+    Continue →
+  </button>
+</section>
+
+<section class="card hidden" id="result">
+  <div class="result-icon">✨</div>
+  <h1>Your 2027 Awaits</h1>
+  <div class="result-title" id="resultTitle"></div>
+  <p class="result-text" id="resultText"></p>
+  <p style="color:#f5d68a;font-size:18px;margin:20px">
+    Your next chapter begins with you. 💫
+  </p>
+  <button class="start-btn" onclick="shareResult()">
+    Share My Result ✨
+  </button>
+  <br>
+  <button class="restart" onclick="location.reload()">
+    Start Again
+  </button>
+  <p class="small">
+    This is a fun reflection, not a real prediction of the future.
+  </p>
+</section>
+
+<footer>✦ Made with hope, dreams & a little magic ✦</footer>
+</div>
+
+<script>
+const questions = [
+{
+q:"নতুন বছরে তুমি কোন অনুভূতিটা সবচেয়ে বেশি পেতে চাও?",
+a:["আনন্দ ও ভালোবাসা","সাফল্য ও অর্জন","শান্তি ও স্বস্তি","নতুন অভিজ্ঞতা"],
+v:[0,1,2,3]
+},
+{
+q:"তোমার কাছে সুখের সবচেয়ে সুন্দর সংজ্ঞা কী?",
+a:["প্রিয়জনদের সঙ্গে সময় কাটানো","নিজের স্বপ্ন পূরণ করা","মনের শান্তি খুঁজে পাওয়া","নতুন কিছু আবিষ্কার করা"],
+v:[0,1,2,3]
+},
+{
+q:"নতুন বছরে কোন অভ্যাসটি গড়ে তুলতে চাও?",
+a:["প্রতিদিন কৃতজ্ঞতা প্রকাশ","নিয়মিত পড়াশোনা ও শেখা","নিজের জন্য সময় রাখা","নতুন জায়গা ও বিষয় জানা"],
+v:[0,1,2,3]
+},
+{
+q:"অবসর সময়ে কোন কাজটি করতে ভালো লাগে?",
+a:["বন্ধু ও পরিবারের সঙ্গে থাকা","বই পড়া বা শেখা","প্রকৃতির সৌন্দর্য উপভোগ","নতুন কিছু চেষ্টা করা"],
+v:[0,1,2,3]
+},
+{
+q:"তোমার স্বপ্নের জায়গা কোনটি?",
+a:["সুন্দর ও প্রাণবন্ত শহর","বিশ্ববিদ্যালয় বা গবেষণার পরিবেশ","পাহাড় বা সমুদ্রের শান্ত জায়গা","অজানা কোনো নতুন দেশ"],
+v:[0,1,2,3]
+},
+{
+q:"জীবনে কোন বিষয়টি তোমাকে বেশি অনুপ্রাণিত করে?",
+a:["মানুষের ভালোবাসা","জ্ঞান ও সফলতা","নিজের মানসিক শান্তি","পৃথিবীকে নতুনভাবে দেখা"],
+v:[0,1,2,3]
+},
+{
+q:"নতুন বছরে কোন দক্ষতাটি শিখতে চাও?",
+a:["যোগাযোগ ও নেতৃত্ব","প্রযুক্তি ও গবেষণা","সৃজনশীলতা ও আত্মউন্নয়ন","ভাষা ও ভ্রমণ"],
+v:[0,1,2,3]
+},
+{
+q:"তোমার কাছে সফলতা বলতে কী বোঝায়?",
+a:["সুন্দর সম্পর্ক ও আনন্দ","নিজের লক্ষ্য অর্জন","সন্তুষ্ট ও শান্ত থাকা","নিজের সীমা ছাড়িয়ে যাওয়া"],
+v:[0,1,2,3]
+},
+{
+q:"একটি সুন্দর সকাল কীভাবে শুরু করতে পছন্দ করো?",
+a:["প্রিয়জনের সঙ্গে কথা বলে","দিনের লক্ষ্য ঠিক করে","শান্ত পরিবেশে সময় কাটিয়ে","নতুন কোনো পরিকল্পনা করে"],
+v:[0,1,2,3]
+},
+{
+q:"তুমি কোন ধরনের মানুষের সঙ্গে সময় কাটাতে পছন্দ করো?",
+a:["হাসিখুশি ও আন্তরিক","পরিশ্রমী ও অনুপ্রেরণাদায়ক","শান্ত ও ইতিবাচক","কৌতূহলী ও সৃজনশীল"],
+v:[0,1,2,3]
+},
+{
+q:"নতুন বছরে কোন অভিজ্ঞতাটি অর্জন করতে চাও?",
+a:["সুন্দর স্মৃতি তৈরি","একটি বড় লক্ষ্য পূরণ","নিজেকে আরও ভালোভাবে জানা","অজানা জায়গা ঘুরে দেখা"],
+v:[0,1,2,3]
+},
+{
+q:"তোমার সবচেয়ে বড় ব্যক্তিগত লক্ষ্য কী?",
+a:["সম্পর্কগুলো সুন্দর রাখা","নিজের ক্যারিয়ার গড়া","সুস্থ ও ভারসাম্যপূর্ণ জীবন","নতুন সম্ভাবনার সন্ধান"],
+v:[0,1,2,3]
+},
+{
+q:"কোন বিষয়টি তোমাকে শান্তি দেয়?",
+a:["পরিবার ও বন্ধু","কাজ সম্পন্ন হওয়ার আনন্দ","নীরবতা ও প্রকৃতি","নিজের পছন্দের কাজ"],
+v:[0,1,2,3]
+},
+{
+q:"নিজের কোন গুণটি আরও উন্নত করতে চাও?",
+a:["সহানুভূতি","আত্মবিশ্বাস","ধৈর্য","সৃজনশীলতা"],
+v:[0,1,2,3]
+},
+{
+q:"সুযোগ পেলে পৃথিবীর কোন জায়গাটি ঘুরতে যাবে?",
+a:["ইতিহাস ও সংস্কৃতির শহর","জ্ঞান ও প্রযুক্তির কেন্দ্র","প্রাকৃতিক সৌন্দর্যের স্থান","অ্যাডভেঞ্চারে ভরা কোনো দেশ"],
+v:[0,1,2,3]
+},
+{
+q:"নতুন বছরে কোন বিষয়টির জন্য কৃতজ্ঞ থাকতে চাও?",
+a:["জীবনের সুন্দর মানুষগুলো","শেখার ও এগিয়ে যাওয়ার সুযোগ","প্রতিদিনের ছোট ছোট শান্তি","নতুন অভিজ্ঞতার সম্ভাবনা"],
+v:[0,1,2,3]
+},
+{
+q:"তুমি কীভাবে অবসর সময় কাটাতে চাও?",
+a:["প্রিয়জনদের সঙ্গে","নতুন কিছু শিখে","বই, গান বা প্রকৃতির সঙ্গে","ঘুরে বেড়িয়ে"],
+v:[0,1,2,3]
+},
+{
+q:"কোন স্বপ্নটি পূরণের জন্য সবচেয়ে বেশি চেষ্টা করবে?",
+a:["সুন্দর পরিবার ও সম্পর্ক","শিক্ষা ও পেশাগত সাফল্য","নিজেকে আরও উন্নত করা","বিশ্বকে আরও ভালোভাবে জানা"],
+v:[0,1,2,3]
+},
+{
+q:"২০২৭ সালের শেষে নিজেকে কেমন দেখতে চাও?",
+a:["আরও আনন্দিত ও ভালোবাসায় পূর্ণ","আরও দক্ষ ও সফল","আরও শান্ত ও আত্মবিশ্বাসী","আরও অভিজ্ঞ ও সাহসী"],
+v:[0,1,2,3]
+},
+{
+q:"নতুন বছরকে একটি শব্দে প্রকাশ করতে হলে কী বলবে?",
+a:["ভালোবাসা","অর্জন","শান্তি","অভিযাত্রা"],
+v:[0,1,2,3]
+}
+];
+
+const results = [
+{
+icon:"💖",
+title:"The Year of Joy & Connection",
+text:"২০২৭ তোমার জন্য হতে পারে সুন্দর সম্পর্ক, আনন্দ আর মধুর স্মৃতি তৈরির একটি বছর। মানুষের সঙ্গে ভালো সম্পর্ক গড়ে তোলা এবং ছোট ছোট মুহূর্ত উপভোগ করাই হতে পারে তোমার বিশেষ শক্তি। ভালোবাসা ছড়িয়ে দাও!"
+},
+{
+icon:"🏆",
+title:"The Year of Great Achievements",
+text:"তোমার উত্তরগুলো লক্ষ্য, শেখা ও সাফল্যের প্রতি আগ্রহ দেখাচ্ছে। ২০২৭ হতে পারে নতুন দক্ষতা অর্জন, নিজের স্বপ্নের দিকে এগিয়ে যাওয়া এবং পরিশ্রমের ফল উপভোগ করার একটি দারুণ সুযোগ। নিজের ওপর বিশ্বাস রেখো!"
+},
+{
+icon:"🌿",
+title:"The Year of Peace & Growth",
+text:"২০২৭ সালে নিজের যত্ন, আত্মউন্নয়ন ও মানসিক শান্তিকে গুরুত্ব দিতে পারো। ধীরে ধীরে এগিয়ে যাও, নিজের অগ্রগতিকে মূল্য দাও এবং জীবনের সুন্দর মুহূর্তগুলো উপভোগ করো।"
+},
+{
+icon:"🌍",
+title:"The Year of New Adventures",
+text:"নতুন জায়গা, নতুন জ্ঞান ও নতুন অভিজ্ঞতা তোমাকে আকর্ষণ করে। ২০২৭ হতে পারে কৌতূহল মেটানো, নতুন কিছু শেখা এবং নিজের পরিচিত গণ্ডির বাইরে ইতিবাচক অভিজ্ঞতা অর্জনের একটি বছর।"
+}
+];
+
+let current=0;
+let selected=null;
+let scores=[0,0,0,0];
+
+function startQuiz(){
+ document.getElementById("welcome").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+ const q=questions[current];
+ selected=null;
+
+ document.getElementById("number").innerText=
+ "Question "+(current+1)+" of 20";
+
+ const p=Math.round((current+1)/20*100);
+ document.getElementById("percent").innerText=p+"%";
+ document.getElementById("bar").style.width=p+"%";
+ document.getElementById("question").innerText=q.q;
+
+ const box=document.getElementById("options");
+ box.innerHTML="";
+
+ q.a.forEach((answer,i)=>{
+  const btn=document.createElement("button");
+  btn.className="option";
+  btn.innerText=answer;
+
+  btn.onclick=()=>{
+   selected=i;
+   document.querySelectorAll(".option").forEach(x=>
+    x.classList.remove("selected"));
+   btn.classList.add("selected");
+   document.getElementById("next").disabled=false;
+  };
+
+  box.appendChild(btn);
+ });
+
+ document.getElementById("next").disabled=true;
+ document.getElementById("next").innerText=
+ current===19?"Reveal My 2027 ✨":"Continue →";
+}
+
+function nextQuestion(){
+ if(selected===null)return;
+
+ scores[questions[current].v[selected]]++;
+
+ current++;
+
+ if(current<questions.length){
+  showQuestion();
+ }else{
+  showResult();
+ }
+}
+
+function showResult(){
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ const max=Math.max(...scores);
+ const winner=scores.indexOf(max);
+ const r=results[winner];
+
+ document.querySelector(".result-icon").innerText=r.icon;
+ document.getElementById("resultTitle").innerText=r.title;
+ document.getElementById("resultText").innerText=r.text;
+}
+
+function shareResult(){
+ const title=document.getElementById("resultTitle").innerText;
+ const msg="✨ My 2027 Oracle Result ✨\n"+title+
+ "\nDiscover your own New Year journey!";
+
+ if(navigator.share){
+  navigator.share({title:"My 2027 Oracle",text:msg});
+ }else if(navigator.clipboard){
+  navigator.clipboard.writeText(msg).then(()=>{
+   alert("Your result has been copied!");
+  }).catch(()=>{
+   alert(msg);
+  });
+ }else{
+  alert(msg);
+ }
+}
+</script>
+</body>
+</html>
